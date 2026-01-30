@@ -1,0 +1,18 @@
+﻿PaymentTerminal terminal = new PaymentTerminal();
+PaymentCard card = new PaymentCard(10);
+System.Console.WriteLine($"Terminal money: {terminal.money}");
+System.Console.WriteLine($"Card balance: {card.Balance}");
+double change = terminal.EatLunch(5);
+System.Console.WriteLine($"Cash lunch change: {change}");
+System.Console.WriteLine($"Terminal money: {terminal.money}");
+change = terminal.DrinkCoffee(1);
+System.Console.WriteLine($"Cash coffee change: {change}");
+bool lunchPaid = terminal.EatLunch(card);
+System.Console.WriteLine($"Lunch paid by card: {lunchPaid}");
+System.Console.WriteLine($"Card balance: {card.Balance}");
+bool coffeePaid = terminal.DrinkCoffee(card);
+System.Console.WriteLine($"Coffee paid by card: {coffeePaid}");
+System.Console.WriteLine($"Card balance: {card.Balance}");
+terminal.AddMoneyToCard(card, 20);
+System.Console.WriteLine($"Card balance after top-up: {card.Balance}");
+System.Console.WriteLine($"Terminal money: {terminal.money}");
